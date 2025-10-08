@@ -26,27 +26,23 @@ const maxOfTwoNumbers = (x, y) => {
 
   const isCharAVowel = (char) => {
   
-       if('a') {
-        return 'True'
-       }else {
+       const vowels = ['a', 'e', 'i', 'o', 'u'];
+     return vowels.includes(char.toLowerCase());
+
        
-
-        return 'False'
-
-       }
   }
   console.log('Exercise 3 Result:', isCharAVowel("a"));
 
 
   const generateEmail = (firstname, domain) => {
      
-    return `${firstname}.${domain}` 
+    return `${firstname}.${domain}`;
 
   }
   console.log('Exercise 4 Result:', generateEmail("johnsmith", "example.com"));
 
 const greetUser = (name, timeOfDay) => {
-   return `Good ${timeOfDay}, ${name}` 
+   return `Good ${timeOfDay}, ${name}`;
 
 }
   console.log('Exercise 5 Result:', greetUser("Sam", "morning"));
@@ -65,31 +61,64 @@ const greetUser = (name, timeOfDay) => {
   console.log('Exercise 6 Result:', maxOfThree(5, 10, 8));
 
   const calculateTip = (billAmount, tipPercentage) => {
-    return 10
+    return (billAmount * tipPercentage) / 100;
 
 
   }
   console.log('Exercise 7 Result:', calculateTip(50, 20));
 
-  const convertTemperature = ()
+  const convertTemperature = (temperature, scale) => {
+
+  if (scale === 'C') {
+    
+    return (temperature * 9/5) + 32;
+  } else if (scale === 'F') {
+    
+    return (temperature - 32) * 5/9;
+  } else {
+    return 'Invalid scale';
+  }
+
+  }
 
 
 
   console.log('Exercise 8 Result:', convertTemperature(32, "C")); 
 
-  const basicCalculator = () => {
 
 
-  }
-  console.log('Exercise 9 Result:', basicCalculator(10, 5, "subtract"));
-
-  function createUsername(firstName, lastName){
-     return {
-      firstName.substring(0, 3) +
-      lastName.substring(0, 3) +
-      (firstName.lenght + lastName.lenght)    
-    
+  const basicCalculator = (num1, num2, operation) => {
+  if (operation === 'add') {
+    return num1 + num2;
+  } else if (operation === 'subtract') {
+    return num1 - num2;
+  } else if (operation === 'multiply') {
+    return num1 * num2;
+  } else if (operation === 'divide') {
+    if (num2 === 0) {
+      return 'Error: Cannot divide by zero';
     }
-
+    return num1 / num2;
+  } else {
+    return 'Invalid operation';
   }
-  console.log("Exercise 11 Result:", createUsername("Samantha", "Green"));
+}
+
+console.log('Exercise 9 Result:', basicCalculator(10, 5, "subtract"));
+
+
+const calculateGrade = (score) => {
+  if (score >= 90) {
+    return 'A';
+  } else if (score >= 80) {
+    return 'B';
+  } else if (score >= 70) {
+    return 'C';
+  } else if (score >= 60) {
+    return 'D';
+  } else {
+    return 'F';
+  }
+}
+
+console.log('Exercise 10 Result:', calculateGrade(85));
